@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1440px;height:900px;overflow:hidden;background:#fff;color:#111;font:15px/1.4 'Archivo',sans-serif}
+.bar{height:64px;background:#e2231a;color:#fff;display:flex;align-items:center;gap:32px;padding:0 64px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em}.search{flex:0 0 420px;height:40px;background:#fff;color:#6b6b6b;display:flex;align-items:center;padding:0 14px}
+.loc{margin-left:auto;font-weight:700}
+.main{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:40px 64px 0}
+.clock{grid-column:1/5;aspect-ratio:1;border-radius:50%;border:10px solid #111;position:relative;max-width:340px}
+.clock i{position:absolute;left:50%;top:50%;background:#111;transform-origin:50% 100%}
+.h{width:12px;height:90px;margin:-90px 0 0 -6px;transform:rotate(155deg)}.m{width:8px;height:130px;margin:-130px 0 0 -4px;transform:rotate(108deg)}
+.s{width:3px!important;height:140px;margin:-140px 0 0 -1.5px;background:#e2231a!important;transform:rotate(250deg)}
+.s:after{content:'';position:absolute;top:-8px;left:-9px;width:21px;height:21px;border-radius:50%;background:#e2231a}
+.tick{position:absolute;inset:12px;border-radius:50%;background:repeating-conic-gradient(#111 0 1.2deg,transparent 1.2deg 30deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%)}
+.now{grid-column:5/13}.city{font-size:44px;font-weight:800;letter-spacing:-.02em}.city span{color:#6b6b6b;font-weight:500}
+.time{color:#6b6b6b;margin-top:4px}.row{display:flex;align-items:center;gap:24px;margin-top:16px}.temp{font-size:150px;font-weight:800;line-height:.9;letter-spacing:-.05em}
+.icon{width:96px;height:96px;background:#f2f2f2;border-radius:50%}.desc{font-size:26px}
+.facts{display:flex;gap:40px;margin-top:20px;border-top:2px solid #111;padding-top:12px}.facts b{display:block;font-size:22px}
+.days{grid-column:1/13;margin-top:20px}.days h3{display:flex;justify-content:space-between;background:#111;color:#fff;padding:8px 12px;font-size:14px;letter-spacing:.04em}
+.d{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 4fr;padding:10px 12px;border-bottom:1px solid #ddd;font-size:18px}
+.d b{font-weight:700}.bar2{height:8px;background:#f2f2f2;align-self:center;position:relative}.bar2 i{position:absolute;top:0;bottom:0;background:#e2231a}
+</style></head><body>
+<header class="bar"><div class="logo">WeatherBox</div><div class="search">Search any city</div><div class="loc">My location</div></header>
+<main class="main">
+<div class="clock"><div class="tick"></div><i class="h"></i><i class="m"></i><i class="s"></i></div>
+<section class="now"><h1 class="city">London <span>GB</span></h1><p class="time">Saturday 28 November · 05:18 local time</p>
+<div class="row"><div class="temp">6°</div><div class="icon"></div><div class="desc">Overcast clouds</div></div>
+<div class="facts"><div>Humidity<b>86 %</b></div><div>Pressure<b>1020 hPa</b></div><div>Wind<b>21 km/h</b></div><div>Air<b>Fair</b></div></div></section>
+<section class="days"><h3><span>NEXT DAYS</span><span>SUN 29 – WED 2</span></h3>
+<div class="d"><b>Sun 29 Nov</b><span>Day 13°</span><span>Night 5°</span><span>Clear</span><span class="bar2"><i style="left:20%;right:30%"></i></span></div>
+<div class="d"><b>Mon 30 Nov</b><span>Day 12°</span><span>Night 10°</span><span>Overcast</span><span class="bar2"><i style="left:55%;right:35%"></i></span></div>
+<div class="d"><b>Tue 1 Dec</b><span>Day 12°</span><span>Night 13°</span><span>Rain</span><span class="bar2"><i style="left:60%;right:30%"></i></span></div>
+</section></main></body></html>

@@ -1,84 +1,110 @@
-import React, {useEffect, useState} from 'react';
-import {useAppSelector} from "../../hooks/hooks";
-import {forecastSelector} from "../../redux/CurrentForecastReducer";
-import moment from 'moment';
-import Modal from "../Modal/Modal";
-import CurrentCitySearch from "../CurrentCitySearch/CurrentCitySearch";
-import './assest/index.scss';
-import {getForecastItems} from "../../handlers/getForecastItems";
-import {ICurrentFiveDaysForecastItem, ICurrentThreeHoursForecastItem} from "../../types";
-import CurrentFiveDaysForecastItem from "./CurrentFiveDaysForecastItem/CurrentFiveDaysForecastItem";
-import {getThreeHoursForecastItems} from "../../handlers/getThreeHoursForecastItems";
-import CurrentThreeHoursForecastItem from "./CurrentThreeHoursForecastItem/CurrentThreeHoursForecastItem";
-import CurrentForecastDetailsItems from "./CurrentForecastDetailsItem/CurrentForecastDetailsItems";
-import CurrentForecastGeneralInfo from "./CurrentForecastGeneralInfo/CurrentForecastGeneralInfo";
-import {getCurrentForecastGeneralInfo} from "../../handlers/getCurrentForecastGeneralInfo";
-import Loader from "../Loader/Loader";
-import {AIR_QUALITY_INDEX} from "../../apiConstants/airQualityIndex";
+import React, {useMemo, useState} from 'react';
+import classNames from 'classnames';
+import {AIR_QUALITY_LABELS} from '../../config';
+import {useNow} from '../../hooks/useNow';
+import {useAppDispatch, useAppSelector} from '../../store';
+import {loadForecast, selectForecast} from '../../store/forecastSlice';
+import {getDailyForecast, getHourlyForecast} from '../../utils/forecast';
+import {formatLocalTime} from '../../utils/time';
+import {formatTemp, toKmPerHour} from '../../utils/units';
+import DailyList from '../DailyList/DailyList';
+import HourlyStrip from '../HourlyStrip/HourlyStrip';
+import Loader from '../Loader/Loader';
+import WeatherIcon from '../WeatherIcon/WeatherIcon';
+import './CurrentForecast.scss';
 
 const CurrentForecast = () => {
-	const [isImageLoaded, setIsImageLoaded] = useState<boolean>(false);
-	const [forecastItems, setForecastItems] = useState<Array<ICurrentFiveDaysForecastItem>>([]);
-	const [threeHoursForecastItems, setThreeHoursForecastItems] = useState<Array<ICurrentThreeHoursForecastItem>>([]);
-	const [isShowModal, setIsShowModal] = useState<boolean>(false);
-	const selectedForecast = useAppSelector(forecastSelector);
-	const cityTimezone = selectedForecast && selectedForecast.city.timezone / 60;
-	const sunTime = {
-		sunriseTime: selectedForecast && moment(selectedForecast.city.sunrise * 1000).utcOffset(cityTimezone).format("h:mm a"),
-		sunsetTime: selectedForecast && moment(selectedForecast.city.sunset * 1000).utcOffset(cityTimezone).format("h:mm a"),
+	const dispatch = useAppDispatch();
+	const {current, list, status, error, lastRequest} = useAppSelector(selectForecast);
+	const now = useNow();
+	// The photo that finished loading; compared with the current one, so a new city fades its photo in again.
+	const [loadedPhoto, setLoadedPhoto] = useState<string | null>(null);
+
+	const timezone = current?.timezone ?? 0;
+	const days = useMemo(() => getDailyForecast(list, timezone, now), [list, timezone, now]);
+	const hours = useMemo(() => (current ? getHourlyForecast(current, list, now) : []), [current, list, now]);
+
+	if (!current) {
+		if (status === 'failed') {
+			return (
+				<section className="hero hero--placeholder">
+					<div className="hero__failure" role="alert">
+						<p>{error}</p>
+						{lastRequest && (
+							<button type="button" className="hero__retry" onClick={() => dispatch(loadForecast(lastRequest))}>
+								Try again
+							</button>
+						)}
+					</div>
+				</section>
+			);
+		}
+		return (
+			<section className="hero hero--placeholder" aria-busy="true">
+				<Loader label="Loading the forecast…" />
+			</section>
+		);
 	}
 
-	useEffect(() => {
-		if (selectedForecast) {
-			setForecastItems([]);
-			setThreeHoursForecastItems([]);
-			getForecastItems(selectedForecast, cityTimezone, setForecastItems);
-			getThreeHoursForecastItems(selectedForecast, cityTimezone, setThreeHoursForecastItems);
-		}
-	}, [selectedForecast]);
+	const isUpdating = status === 'loading';
+	const isPhotoLoaded = loadedPhoto === current.photo;
+	const airQuality = current.airQuality ? AIR_QUALITY_LABELS[current.airQuality] : undefined;
 
-	if (!selectedForecast) return null;
+	const facts = [
+		{label: 'Humidity', value: `${Math.round(current.humidity)}%`},
+		{label: 'Wind', value: `${toKmPerHour(current.windSpeed)} km/h`},
+		{label: 'Pressure', value: `${Math.round(current.pressure)} hPa`},
+		...(airQuality ? [{label: 'Air', value: airQuality}] : []),
+		{label: 'Sunrise', value: formatLocalTime(current.sunrise, timezone)},
+		{label: 'Sunset', value: formatLocalTime(current.sunset, timezone)},
+	];
 
 	return (
-		<div className="current-forecast">
-			<div className="current-forecast__background-image-wrap">
-				{!isImageLoaded && <Loader />}
-				<img className="current-forecast__background-image" onLoad={() => setIsImageLoaded(true)} src={selectedForecast.city.cityImage} />
-			</div>
-			<div className="current-forecast__container container">
-				<div className="current-forecast__city-info">
-					<div className="current-forecast__info-wrap">
-						<div className="current-forecast__general">
-							<CurrentForecastGeneralInfo objectToRender={getCurrentForecastGeneralInfo(selectedForecast)} sunTime={sunTime} />
-							<CurrentForecastDetailsItems objectToRender={selectedForecast.city.info} airQuality={selectedForecast.city.airQuality} />
-							<div className="current-forecast__three-hour-forecast">
-								{threeHoursForecastItems.map((item: ICurrentThreeHoursForecastItem, idx: number) => {
-									return <CurrentThreeHoursForecastItem forecastItem={item} cityTimezone={cityTimezone} key={idx} />
-								})}
-							</div>
-						</div>
-						<div className="current-forecast__title-wrap">
-							<h2 className="current-forecast__date">{moment(new Date(selectedForecast.city.date * 1000)).format("MMM Do, YYYY")}</h2>
-							<h1 className="current-forecast__city">{selectedForecast.city.name} <span className="current-forecast__country">({selectedForecast.city.country})</span></h1>
-							<button className="current-forecast__button" onClick={() => {setIsShowModal(true)}}>Select another city</button>
-						</div>
+		<div className={classNames('current', {'is-updating': isUpdating})} aria-busy={isUpdating}>
+			<section className="hero" aria-labelledby="current-city">
+				<div className={classNames('hero__photo', {'is-loaded': isPhotoLoaded})}>
+					<img
+						key={current.photo}
+						src={current.photo}
+						alt=""
+						onLoad={() => setLoadedPhoto(current.photo)}
+						onError={() => setLoadedPhoto(current.photo)}
+					/>
+				</div>
+				{!isPhotoLoaded && <span className="hero__loading"><Loader label="Loading photo" /></span>}
+				{error && <p className="hero__error" role="alert">{error}</p>}
+
+				<div className="hero__head">
+					<h1 className="hero__city" id="current-city">
+						{current.name}
+						{current.country && <sup>{current.country}</sup>}
+					</h1>
+					<div className="hero__now">
+						<p className="hero__temp">
+							{formatTemp(current.temp)}
+							<span className="visually-hidden">C</span>
+						</p>
+						<p className="hero__desc">
+							<WeatherIcon code={current.icon} size="md" />
+							<span className="hero__desc-text">{current.description}</span>
+						</p>
 					</div>
 				</div>
-				<div className="current-forecast__forecast-wrap">
-					<div className="current-forecast__forecast">
-						{forecastItems.map((item: ICurrentFiveDaysForecastItem, idx: number) => {
-							return <CurrentFiveDaysForecastItem forecastItem={item} key={idx} />
-						})}
-					</div>
-				</div>
-				{isShowModal && (
-					<Modal handleCloseModal={setIsShowModal} modalTitle="Select another city">
-						<CurrentCitySearch />
-					</Modal>
-				)}
-			</div>
+
+				<dl className="hero__strip">
+					{facts.map((fact) => (
+						<div key={fact.label} className="hero__fact">
+							<dt>{fact.label}</dt>
+							<dd>{fact.value}</dd>
+						</div>
+					))}
+				</dl>
+			</section>
+
+			<HourlyStrip points={hours} timezone={timezone} />
+			{days.length > 0 && <DailyList items={days} />}
 		</div>
-	)
-}
+	);
+};
 
 export default CurrentForecast;

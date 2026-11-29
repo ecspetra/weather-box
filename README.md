@@ -11,6 +11,16 @@ Weather forecast. This project offers weather forecast based on the user's locat
 ## Link
 https://weather-box.yuliia-tkachenko.dev
 
+## Getting started
+
+```bash
+npm install
+cp .env.example .env.local   # add your OpenWeather and Unsplash keys
+npm start
+```
+
+Scripts: `npm test` (unit tests), `npm run typecheck`, `npm run build`, `npm run deploy` (GitHub Pages).
+
 ## Created with:
 React, TypeScript, HTML, SCSS, OpenWeather API, Unsplash Image API
 

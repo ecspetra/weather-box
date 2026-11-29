@@ -1,0 +1,17 @@
+.weather-icon {
+	--size: 52px;
+	flex: none;
+	display: block;
+	width: var(--size);
+	height: var(--size);
+
+	&--sm { --size: 36px; }
+	&--md { --size: 52px; }
+	&--lg { --size: 72px; }
+
+	&--square {
+		border-radius: 12px;
+		background: var(--dark);
+		padding: calc(var(--size) * 0.09);
+	}
+}
