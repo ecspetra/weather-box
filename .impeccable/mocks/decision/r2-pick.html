@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1440px;height:900px;overflow:hidden;background:#0b2a5b;color:#fff;font:16px 'Barlow Semi Condensed',sans-serif}
+.bar{display:flex;align-items:center;gap:24px;padding:24px 72px}.logo{font-weight:800;font-size:26px}.search{width:420px;height:44px;background:rgba(255,255,255,.12);padding:12px 16px;color:#c9d6ee}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:16px 72px}
+.lower{display:inline-block;background:#fff;color:#0b2a5b;font-weight:800;font-size:28px;padding:6px 16px;text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;gap:20px;background:#f5b301;color:#0b2a5b;padding:10px 28px;margin-top:12px}
+.chip b{font-size:160px;font-weight:800;line-height:.85}.chip span{font-size:30px;font-weight:700;text-transform:uppercase}
+.facts{display:flex;gap:28px;margin-top:20px;font-size:20px}.facts b{font-weight:800}
+.photo{background:url(../../../src/components/CurrentForecast/assest/images/image-bg.jpg) center/cover;height:380px;border:6px solid #fff}
+.band{margin:32px 72px 0;display:grid;grid-template-columns:repeat(8,1fr)}
+.band div{padding:10px;text-align:center;font-weight:800;font-size:28px;color:#0b2a5b}.band small{display:block;font-size:14px;font-weight:600}
+.cities{display:flex;gap:10px;margin:24px 72px}.cities div{padding:10px 16px;font-weight:700;font-size:20px;color:#0b2a5b}
+</style></head><body>
+<header class="bar"><div class="logo">WEATHERBOX</div><div class="search">Search any city</div></header>
+<section class="hero"><div><span class="lower">London · 05:18</span><br><div class="chip"><b>6°</b><span>Overcast<br>clouds</span></div>
+<div class="facts"><span>Humidity <b>86%</b></span><span>Pressure <b>1020</b></span><span>Wind <b>21 km/h</b></span><span>Air <b>Fair</b></span></div></div><div class="photo"></div></section>
+<div class="band"><div style="background:#7fb6f0"><small>06:00</small>6°</div><div style="background:#7fb6f0"><small>09:00</small>6°</div><div style="background:#a6cff2"><small>12:00</small>8°</div><div style="background:#f7d774"><small>15:00</small>10°</div><div style="background:#f5b301"><small>18:00</small>12°</div><div style="background:#f5a201"><small>21:00</small>13°</div><div style="background:#f7d774"><small>00:00</small>11°</div><div style="background:#f7d774"><small>03:00</small>10°</div></div>
+<div class="cities"><div style="background:#e2531f;color:#fff">Rio 21°</div><div style="background:#ef7a2a">LA 19°</div><div style="background:#f5b301">Melbourne 19°</div><div style="background:#f7d774">Tokyo 14°</div><div style="background:#a6cff2">New York 8°</div><div style="background:#7fb6f0">Toronto 4°</div><div style="background:#2f7de1;color:#fff">Berlin −1°</div></div>
+</body></html>

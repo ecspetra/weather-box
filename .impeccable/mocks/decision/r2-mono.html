@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1440px;height:900px;overflow:hidden;background:#fafafa;color:#0a0a0a;font:15px 'Geist',sans-serif}
+.bar{display:flex;align-items:center;gap:24px;padding:18px 120px;border-bottom:1px solid #e5e5e5}.logo{font-weight:600}.search{width:360px;height:36px;border:1px solid #e5e5e5;border-radius:8px;padding:8px 12px;color:#737373;background:#fff}
+.btn{margin-left:auto;background:#0a0a0a;color:#fff;border-radius:8px;padding:8px 14px}
+.main{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px 120px}.city{color:#737373}.temp{font-size:128px;font-weight:300;letter-spacing:-.05em;line-height:1}
+.desc{font-size:20px;margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e5e5e5;border-radius:12px;margin-top:32px;background:#fff}
+.grid div{padding:16px;border-bottom:1px solid #e5e5e5}.grid div:nth-child(odd){border-right:1px solid #e5e5e5}.grid small{color:#737373;display:block}.grid b{font-weight:500;font-size:20px}
+.photo{border-radius:12px;background:url(../../../src/components/CurrentForecast/assest/images/image-bg.jpg) center/cover;height:420px;border:1px solid #e5e5e5}
+.list{margin:0 120px;border:1px solid #e5e5e5;border-radius:12px;background:#fff}.list div{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e5e5e5}.list b{color:#2563eb;font-weight:500}
+</style></head><body>
+<header class="bar"><span class="logo">WeatherBox</span><span class="search">Search any city…</span><span class="btn">My location</span></header>
+<section class="main"><div><p class="city">London, GB · 05:18</p><div class="temp">6°</div><p class="desc">Overcast clouds</p>
+<div class="grid"><div><small>Humidity</small><b>86%</b></div><div><small>Pressure</small><b>1020 hPa</b></div><div><small>Wind</small><b>21 km/h</b></div><div><small>Air quality</small><b>Fair</b></div></div></div><div class="photo"></div></section>
+<div class="list"><div><span>Sun 29 Nov</span><span>13° / 5°</span></div><div><span>Mon 30 Nov</span><span>12° / 10°</span></div><div><span>Tue 1 Dec</span><span><b>Rain</b> 12° / 13°</span></div></div>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1440px;height:900px;overflow:hidden;background:#ececec;color:#151515;font:500 15px/1.4 'Figtree',sans-serif;padding:24px}
+.d{font-family:'Instrument Serif',sans-serif;font-weight:400;letter-spacing:-0.01em}
+.hero{position:relative;height:500px;border-radius:36px;overflow:hidden;background:url(../../../../src/components/CurrentForecast/assest/images/image-bg.jpg) center/cover;color:#fff}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,30,.28),rgba(10,20,30,.1) 40%,rgba(10,20,30,.45))}
+.top{position:absolute;z-index:2;top:16px;left:16px;right:16px;display:flex;justify-content:space-between}
+.pill{height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#151515;display:flex;align-items:center;font-size:14px;font-weight:600}
+.logo{background:#1b1b1b;color:#fff;font-size:20px}
+.c{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-55%);text-align:center}
+.city{font-size:120px;line-height:.95}
+.temp{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(255,255,255,.22);font-size:44px}
+.temp span{font-family:'Figtree';font-size:16px;letter-spacing:0;padding:10px 18px;border-radius:999px;background:#fff;color:#151515}
+.panel{position:absolute;z-index:2;left:16px;bottom:16px;display:flex;gap:8px;padding:12px;border-radius:30px;background:rgba(255,255,255,.18);backdrop-filter:blur(14px)}
+.t{padding:8px 14px;border-radius:18px;background:rgba(255,255,255,.16);font-size:12px}.t b{display:block;font-size:20px;font-weight:600}
+h2{font-size:44px;margin:34px 0 16px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{border-radius:26px;background:#f4f4f4;padding:22px}.card.f{background:#1b1b1b;color:#fff}
+.card .n{font-weight:600;display:flex;justify-content:space-between}.card .n i{font-style:normal;font-weight:400;color:#6b6b6b;font-size:13px}
+.card .big{font-size:56px;margin-top:12px;line-height:1}.card p{color:#6b6b6b;font-size:13px;margin-top:8px}.card.f p{color:#fff}
+</style></head><body>
+<section class="hero"><div class="top"><span class="pill logo d">WeatherBox</span><span class="pill" style="width:420px;color:#6b6b6b;font-weight:500">Search a city</span><span class="pill">My location</span></div>
+<div class="c"><div class="city d">London</div><div class="temp d">11°<span>Overcast clouds</span></div></div>
+<div class="panel"><div class="t">Humidity<b>93%</b></div><div class="t">Wind<b>14 km/h</b></div><div class="t">Pressure<b>1016 hPa</b></div><div class="t">Sunset<b>15:57</b></div></div></section>
+<h2 class="d">The days ahead</h2>
+<div class="days"><div class="card f"><div class="n">Monday<i>30 Nov</i></div><div class="big d">12°</div><p>Overcast clouds</p></div>
+<div class="card"><div class="n">Tuesday<i>1 Dec</i></div><div class="big d">12°</div><p>Light rain</p></div>
+<div class="card"><div class="n">Wednesday<i>2 Dec</i></div><div class="big d">8°</div><p>Moderate rain</p></div>
+<div class="card"><div class="n">Thursday<i>3 Dec</i></div><div class="big d">7°</div><p>Clear sky</p></div></div>
+</body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#5d6066;font:16px 'Barlow Condensed',sans-serif;color:#f2f2ee}
+.photo{height:260px;background:url(../../../src/components/CurrentForecast/assest/images/image-bg.jpg) center/cover;display:flex;align-items:flex-end;justify-content:space-between;padding:20px 48px}
+.search{background:#0c0c0d;padding:12px 18px;width:380px;color:#aaa}
+.board{margin:24px 48px;background:#0c0c0d;padding:20px 24px;border:6px solid #8a8d93}
+.head{display:grid;grid-template-columns:3fr 1fr 2fr 1fr 1fr 1fr;color:#f5a524;font-weight:700;letter-spacing:.12em;font-size:14px;padding-bottom:10px}
+.row{display:grid;grid-template-columns:3fr 1fr 2fr 1fr 1fr 1fr;gap:6px;padding:6px 0;border-top:1px solid #222}
+.row span{background:#1b1b1d;padding:6px 10px;font-size:26px;font-weight:700;text-transform:uppercase}
+.row.big span{font-size:44px}
+.lamp{color:#f5a524}
+</style></head><body>
+<div class="photo"><div class="search">SEARCH CITY…</div><div></div></div>
+<div class="board">
+ <div class="head"><span>CITY</span><span>TEMP</span><span>CONDITIONS</span><span>HUMID</span><span>WIND</span><span>AIR</span></div>
+ <div class="row big"><span>SAN FRANCISCO</span><span>16°</span><span>SCT CLOUDS</span><span>73%</span><span>6</span><span class="lamp">MOD</span></div>
+ <div class="row"><span>SAT 28</span><span>14°</span><span>LIGHT RAIN</span><span>81%</span><span>3</span><span></span></div>
+ <div class="row"><span>SUN 29</span><span>12°</span><span>FEW CLOUDS</span><span>53%</span><span>0</span><span></span></div>
+ <div class="row"><span>MON 30</span><span>13°</span><span>FEW CLOUDS</span><span>61%</span><span>1</span><span></span></div>
+ <div class="row"><span>TUE 01</span><span>12°</span><span>LIGHT RAIN</span><span>87%</span><span>11</span><span></span></div>
+ <div class="row"><span>WED 02</span><span>12°</span><span>LIGHT RAIN</span><span>80%</span><span>12</span><span></span></div>
+ <div class="row"><span>TOKYO</span><span>11°</span><span>CLEAR SKY</span><span>48%</span><span>9</span><span class="lamp">GOOD</span></div>
+</div>
+</body></html>

@@ -1,11 +1,15 @@
-import React from 'react';
+import React, {FC} from 'react';
+import './Loader.scss';
 
-import './assest/index.scss';
+type LoaderProps = {
+	label?: string;
+};
 
-const Loader = () => {
-	return (
-		<span className="loader" />
-	)
-}
+const Loader: FC<LoaderProps> = ({label = 'Loading'}) => (
+	<span className="loader" role="status">
+		<span className="loader__ring" aria-hidden="true" />
+		<span className="loader__label">{label}</span>
+	</span>
+);
 
 export default Loader;

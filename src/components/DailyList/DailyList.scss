@@ -1,0 +1,207 @@
+.daily {
+	margin-top: var(--section-gap);
+
+	&__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+		gap: var(--space-3);
+	}
+
+	&__card {
+		// Contains the visually hidden labels, so they can't widen the page from inside the scroller.
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		border-radius: var(--radius);
+		overflow: hidden;
+		background: var(--bg);
+	}
+
+	&__day {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 22px 22px 18px;
+	}
+
+	&__head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+	}
+
+	&__weekday {
+		font-weight: 600;
+	}
+
+	&__date,
+	&__desc,
+	&__humidity {
+		color: var(--ink-soft);
+	}
+
+	&__card.is-feature &__date,
+	&__card.is-feature &__desc,
+	&__card.is-feature &__humidity {
+		color: #fff;
+	}
+
+	&__date {
+		font-size: var(--text-sm);
+	}
+
+	&__reading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	&__temp {
+		font-size: 3.25rem;
+		font-weight: 400;
+		letter-spacing: -0.04em;
+		line-height: 1;
+	}
+
+	&__desc {
+		font-size: var(--text-sm);
+
+		&::first-letter {
+			text-transform: uppercase;
+		}
+	}
+
+	&__humidity {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		font-size: var(--text-xs);
+		font-weight: 500;
+
+		svg {
+			flex: none;
+			width: 14px;
+			height: 14px;
+		}
+	}
+
+	&__meter {
+		flex: 1;
+		height: 6px;
+		border-radius: var(--pill);
+		background: rgb(21 21 21 / 0.08);
+		overflow: hidden;
+
+		span {
+			display: block;
+			height: 100%;
+			border-radius: var(--pill);
+			background: var(--accent);
+		}
+	}
+
+	// Night: a capsule in the card's own tone, a touch darker (or lighter on the dark card).
+	&__night {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 56px;
+		margin: auto var(--space-2) var(--space-2);
+		padding: var(--space-2) 14px var(--space-2) var(--space-2);
+		border-radius: 20px;
+		background: rgb(21 21 21 / 0.06);
+		color: var(--ink);
+	}
+
+	&__card.is-feature {
+		background: var(--dark);
+		color: white;
+
+	}
+
+	&__card.is-feature &__meter {
+		background: rgb(255 255 255 / 0.16);
+	}
+
+	&__card.is-feature &__night {
+		background: rgb(255 255 255 / 0.1);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+		color: #fff;
+	}
+
+	&__night-temp {
+		font-size: var(--text-lg);
+		font-weight: 600;
+	}
+
+	&__wind {
+		white-space: nowrap;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-left: 4px;
+		font-size: var(--text-xs);
+		color: var(--ink-soft);
+
+		svg {
+			width: 14px;
+			height: 14px;
+		}
+	}
+
+	&__card.is-feature &__wind {
+		color: rgba(255, 255, 255, 0.7);
+	}
+
+	&__night-label {
+		order: 1;
+		margin-left: auto;
+		padding: 3px 10px;
+		border-radius: var(--pill);
+		background: var(--card);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		color: var(--ink-soft);
+	}
+
+	&__card.is-feature &__night-label {
+		background: rgba(255, 255, 255, 0.14);
+		color: #fff;
+	}
+
+	// Phones: the cards become a swipeable row instead of a tall stack.
+	@media (max-width: 760px) {
+		&__list {
+			display: flex;
+			gap: var(--space-3);
+			// Bleed to the screen edges, keeping the first card on the page gutter.
+			margin: 0 calc(-1 * var(--gutter));
+			padding: 0 var(--gutter) var(--space-2);
+			scroll-padding-inline: var(--gutter);
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+			overscroll-behavior-x: contain;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+
+		&__card {
+			flex: 0 0 min(250px, 78vw);
+			scroll-snap-align: start;
+		}
+
+		&__day {
+			padding: 18px 18px 14px;
+		}
+
+		&__temp {
+			font-size: 2.75rem;
+		}
+	}
+}

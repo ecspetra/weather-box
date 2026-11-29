@@ -1,27 +1,44 @@
-import FetchSrc from "../FetchSrc/FetchSrc";
-import { DEFAULT_QUERY } from "../../apiConstants/apiConstants";
-import WeatherList from "../WeatherList/WeatherList";
-import CurrentForecast from "../CurrentForecast/CurrentForecast";
-import {fetchCurrentForecast} from "../../handlers/fetchCurrentForecast";
-import {fetchDefaultCitiesList} from "../../handlers/fetchDefaultCitiesList";
-import {useUserLocation} from "../../hooks/useUserLocation";
-import GeolocationMessage from "../GeolocationMessage/GeolocationMessage";
-import './assets/index.scss';
+import React, {useCallback, useEffect} from 'react';
+import {useUserLocation} from '../../hooks/useUserLocation';
+import {useAppDispatch} from '../../store';
+import {loadCities} from '../../store/citiesSlice';
+import {loadForecast} from '../../store/forecastSlice';
+import {Coordinates} from '../../types';
+import CityList from '../CityList/CityList';
+import CurrentForecast from '../CurrentForecast/CurrentForecast';
+import Header from '../Header/Header';
+import Notice from '../Notice/Notice';
 
 const App = () => {
-	const {currentGeolocation, geolocationMessage} = useUserLocation();
+	const dispatch = useAppDispatch();
+
+	const showForecast = useCallback((coords: Coordinates) => {
+		dispatch(loadForecast(coords));
+	}, [dispatch]);
+
+	const {message, locate, dismissMessage} = useUserLocation(showForecast);
+
+	useEffect(() => {
+		dispatch(loadCities());
+	}, [dispatch]);
 
 	return (
 		<div className="app">
-			{geolocationMessage && <GeolocationMessage geolocationMessage={geolocationMessage} />}
-			<div className="app__current-city-weather">
-				<FetchSrc city={currentGeolocation} fetchFunction={fetchCurrentForecast}>
-					<CurrentForecast />
-				</FetchSrc>
+			<a className="skip-link" href="#forecast">Skip to forecast</a>
+
+			<div className="app__overlay">
+				<Header onLocate={locate} onSelectPlace={showForecast} />
+				{message && <Notice message={message} onDismiss={dismissMessage} />}
 			</div>
-			<FetchSrc city={DEFAULT_QUERY} fetchFunction={fetchDefaultCitiesList}>
-				<WeatherList />
-			</FetchSrc>
+
+			<main id="forecast" className="app__main">
+				<CurrentForecast />
+				<CityList onSelectCity={showForecast} />
+			</main>
+
+			<footer className="footer">
+				<p className="footer__title">Weather for every city, at a glance.</p>
+			</footer>
 		</div>
 	);
 };

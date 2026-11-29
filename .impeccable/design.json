@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: WeatherBox",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Cyan",
+        "canonical": "#1aa3e8",
+        "tonalRamp": [
+          "#000637",
+          "#002656",
+          "#004577",
+          "#006599",
+          "#2386bc",
+          "#4ca8e0",
+          "#74cfff",
+          "#9ffaff"
+        ]
+      },
+      "slate": {
+        "role": "secondary",
+        "displayName": "Harbour Slate",
+        "canonical": "#8ea6b2",
+        "tonalRamp": [
+          "#000d16",
+          "#122730",
+          "#2e434d",
+          "#4b616c",
+          "#6a818d",
+          "#8ba3af",
+          "#b0c9d5",
+          "#daf3ff"
+        ]
+      },
+      "slate-deep": {
+        "role": "secondary",
+        "displayName": "Deep Harbour Slate",
+        "canonical": "#4f6b78",
+        "tonalRamp": [
+          "#000e18",
+          "#0c2833",
+          "#294450",
+          "#46626f",
+          "#668290",
+          "#86a4b2",
+          "#abcad8",
+          "#d5f4ff"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Pale Concrete",
+        "canonical": "#ececec",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#151515",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Muted Graphite",
+        "canonical": "#6b6b6b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "dark": {
+        "role": "neutral",
+        "displayName": "Night Pill",
+        "canonical": "#1b1b1b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "photo-wait": {
+        "role": "neutral",
+        "displayName": "Photo Wait Grey",
+        "canonical": "#dcdcdc",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(21, 21, 21, 0.12)"
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "rgba(21, 21, 21, 0.05)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "City name on the hero card, white, with a 0.22em superscript country code."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Closing footer sentence, max 17ch, may hold an inline photo pill."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles written as plain sentences; 1.75rem below 760px."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Large temperature on day cards."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Hourly temperatures; hero temperature on phones."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Text inside pills, fact values, option names."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Text inside outlined chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dropdown",
+        "value": "0 16px 40px -16px rgba(21, 21, 21, 0.25)",
+        "purpose": "Search results panel only; the single floating layer."
+      }
+    ],
+    "effects": [
+      {
+        "name": "frost-light",
+        "value": "background: rgba(255,255,255,0.22); backdrop-filter: blur(10px)",
+        "purpose": "Hero temperature pill over the photo."
+      },
+      {
+        "name": "frost-dark",
+        "value": "background: rgba(21,21,21,0.55); backdrop-filter: blur(8px)",
+        "purpose": "City-card time pill over the photo."
+      },
+      {
+        "name": "photo-scrim",
+        "value": "linear-gradient(180deg, rgba(10,20,30,0.28) 0%, rgba(10,20,30,0.12) 40%, rgba(10,20,30,0.45) 100%)",
+        "purpose": "Keeps white hero type legible on any photo."
+      },
+      {
+        "name": "orbit",
+        "value": "stroke: rgba(255,255,255,0.55); stroke-width: 1.2; stroke-dasharray: 10 10",
+        "purpose": "Dashed circle behind the hero city name, with one solid white dot."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #1aa3e8; outline-offset: 3px",
+        "purpose": "Universal focus-visible treatment."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "photo-reveal",
+        "value": "opacity 0.9s, transform 1.6s from scale(1.03)",
+        "purpose": "Hero photo fade-in on load; city cards fade over 0.6s."
+      },
+      {
+        "name": "arrow-turn",
+        "value": "0.25s, rotate(-30deg)",
+        "purpose": "Arrow button on card hover/focus; removed under reduced motion."
+      },
+      {
+        "name": "spin",
+        "value": "0.9s linear infinite",
+        "purpose": "Loader ring and search busy ring; slowed to 3s under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-label",
+        "value": "560px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "max",
+        "value": "1320px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Wordmark Pill",
+      "kind": "nav",
+      "refersTo": "pill-wordmark",
+      "description": "Dark pill that carries the WeatherBox wordmark and links home.",
+      "html": "<a class=\"ds-logo\" href=\"#\">WeatherBox</a>",
+      "css": ":host{--bg:#ececec;--card:#fff;--ink:#151515;--ink-soft:#6b6b6b;--slate:#8ea6b2;--slate-deep:#4f6b78;--accent:#1aa3e8;--dark:#1b1b1b;--rule:rgba(21,21,21,.12);--tint:rgba(21,21,21,.05);--pill:999px;--radius:26px;--radius-xl:36px;--ease-out:cubic-bezier(0.16,1,0.3,1);font-family:Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-logo{display:inline-flex;align-items:center;height:44px;padding:0 16px 0 24px;border-radius:var(--pill);background:var(--dark);color:#fff;font-size:1.25rem;font-weight:600;letter-spacing:-0.01em;text-decoration:none}.ds-logo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Search Pill",
+      "kind": "input",
+      "refersTo": "pill-search",
+      "description": "White pill search field with inset icon and cyan caret.",
+      "html": "<div class=\"ds-search\"><svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M13 13l4.5 4.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><input class=\"ds-search-input\" type=\"search\" placeholder=\"Search a city\" aria-label=\"Search for a city\"></div>",
+      "css": ":host{--bg:#ececec;--card:#fff;--ink:#151515;--ink-soft:#6b6b6b;--slate:#8ea6b2;--slate-deep:#4f6b78;--accent:#1aa3e8;--dark:#1b1b1b;--rule:rgba(21,21,21,.12);--tint:rgba(21,21,21,.05);--pill:999px;--radius:26px;--radius-xl:36px;--ease-out:cubic-bezier(0.16,1,0.3,1);font-family:Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-search{position:relative;width:320px;color:var(--ink)}.ds-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--ink-soft)}.ds-search-input{width:100%;height:44px;padding:0 48px 0 40px;border:0;border-radius:var(--pill);background:var(--card);font:500 0.875rem Figtree,system-ui,sans-serif;caret-color:var(--accent);box-sizing:border-box}.ds-search-input::placeholder{color:var(--ink-soft)}.ds-search-input:focus{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Action Pill",
+      "kind": "button",
+      "refersTo": "pill-action",
+      "description": "White pill button with a line icon (My location).",
+      "html": "<button class=\"ds-action\"><svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"10\" cy=\"10\" r=\"2\" fill=\"currentColor\"/><path d=\"M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span>My location</span></button>",
+      "css": ":host{--bg:#ececec;--card:#fff;--ink:#151515;--ink-soft:#6b6b6b;--slate:#8ea6b2;--slate-deep:#4f6b78;--accent:#1aa3e8;--dark:#1b1b1b;--rule:rgba(21,21,21,.12);--tint:rgba(21,21,21,.05);--pill:999px;--radius:26px;--radius-xl:36px;--ease-out:cubic-bezier(0.16,1,0.3,1);font-family:Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-action{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:var(--pill);background:var(--card);color:var(--ink);font:600 0.875rem Figtree,system-ui,sans-serif;cursor:pointer;transition:background-color .2s var(--ease-out)}.ds-action:hover{background:#f6f6f6}.ds-action:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Arrow Button",
+      "kind": "button",
+      "refersTo": "arrow-button",
+      "description": "Dark circle with a cyan arrow; fills cyan and tilts on hover. The only resting use of cyan as an element colour.",
+      "html": "<button class=\"ds-go\" aria-label=\"Open city\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ":host{--bg:#ececec;--card:#fff;--ink:#151515;--ink-soft:#6b6b6b;--slate:#8ea6b2;--slate-deep:#4f6b78;--accent:#1aa3e8;--dark:#1b1b1b;--rule:rgba(21,21,21,.12);--tint:rgba(21,21,21,.05);--pill:999px;--radius:26px;--radius-xl:36px;--ease-out:cubic-bezier(0.16,1,0.3,1);font-family:Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-go{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--dark);color:var(--accent);cursor:pointer;transition:color .25s var(--ease-out),background-color .25s var(--ease-out),transform .25s var(--ease-out)}.ds-go:hover,.ds-go:focus-visible{background:var(--accent);color:#fff;transform:rotate(-30deg)}.ds-go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-go:hover{transform:none}}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Hairline-outlined pill for small facts on day cards.",
+      "html": "<span class=\"ds-chip\">Night 8°</span> <span class=\"ds-chip\">12 km/h</span>",
+      "css": ":host{--bg:#ececec;--card:#fff;--ink:#151515;--ink-soft:#6b6b6b;--slate:#8ea6b2;--slate-deep:#4f6b78;--accent:#1aa3e8;--dark:#1b1b1b;--rule:rgba(21,21,21,.12);--tint:rgba(21,21,21,.05);--pill:999px;--radius:26px;--radius-xl:36px;--ease-out:cubic-bezier(0.16,1,0.3,1);font-family:Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-chip{display:inline-block;padding:4px 12px;border:1px solid var(--rule);border-radius:var(--pill);color:var(--ink);font:500 0.75rem Figtree,system-ui,sans-serif}"
+    },
+    {
+      "name": "Day Card",
+      "kind": "card",
+      "refersTo": "day-card",
+      "description": "White rounded card for one forecast day; the slate variant marks the feature day.",
+      "html": "<div class=\"ds-days\"><article class=\"ds-day ds-day--feature\"><div class=\"ds-day-head\"><b>Sunday</b><span>29 Nov</span></div><div class=\"ds-day-reading\"><span class=\"ds-disc\"><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 18z\" fill=\"#fff\"/></svg></span><span class=\"ds-day-temp\">13°</span></div><p class=\"ds-day-desc\">Clear sky</p></article><article class=\"ds-day\"><div class=\"ds-day-head\"><b>Monday</b><span>30 Nov</span></div><div class=\"ds-day-reading\"><span class=\"ds-disc\"><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 18z\" fill=\"#fff\"/></svg></span><span class=\"ds-day-temp\">12°</span></div><p class=\"ds-day-desc\">Overcast clouds</p></article></div>",
+      "css": ":host{--bg:#ececec;--card:#fff;--ink:#151515;--ink-soft:#6b6b6b;--slate:#8ea6b2;--slate-deep:#4f6b78;--accent:#1aa3e8;--dark:#1b1b1b;--rule:rgba(21,21,21,.12);--tint:rgba(21,21,21,.05);--pill:999px;--radius:26px;--radius-xl:36px;--ease-out:cubic-bezier(0.16,1,0.3,1);font-family:Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-days{display:flex;gap:12px;padding:16px;background:var(--bg)}.ds-day{width:200px;padding:24px;border-radius:var(--radius);background:var(--card);color:var(--ink)}.ds-day--feature{background:var(--slate)}.ds-day--feature .ds-disc{background:var(--slate-deep)}.ds-day--feature .ds-day-head span,.ds-day--feature .ds-day-desc{color:var(--ink)}.ds-day-head{display:flex;justify-content:space-between;align-items:baseline}.ds-day-head span{font-size:.875rem;color:var(--ink-soft)}.ds-day-reading{display:flex;justify-content:space-between;align-items:center;margin-top:24px}.ds-disc{width:64px;height:64px;padding:12px;box-sizing:border-box;border-radius:50%;background:var(--slate)}.ds-day-temp{font-size:3.5rem;font-weight:400;letter-spacing:-0.04em;line-height:1}.ds-day-desc{margin:12px 0 0;font-size:.875rem;color:var(--ink-soft)}"
+    },
+    {
+      "name": "Hour Capsule",
+      "kind": "card",
+      "refersTo": "hour-capsule",
+      "description": "Tall white capsule for a 3-hour step; the current slot is Night Pill.",
+      "html": "<ol class=\"ds-hours\"><li class=\"ds-hour ds-hour--now\"><span class=\"ds-hour-time\">21:00</span><span class=\"ds-disc\"><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 18z\" fill=\"#fff\"/></svg></span><span class=\"ds-hour-temp\">11°</span></li><li class=\"ds-hour\"><span class=\"ds-hour-time\">00:00</span><span class=\"ds-disc\"><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 18z\" fill=\"#fff\"/></svg></span><span class=\"ds-hour-temp\">11°</span></li></ol>",
+      "css": ":host{--bg:#ececec;--card:#fff;--ink:#151515;--ink-soft:#6b6b6b;--slate:#8ea6b2;--slate-deep:#4f6b78;--accent:#1aa3e8;--dark:#1b1b1b;--rule:rgba(21,21,21,.12);--tint:rgba(21,21,21,.05);--pill:999px;--radius:26px;--radius-xl:36px;--ease-out:cubic-bezier(0.16,1,0.3,1);font-family:Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-hours{display:flex;gap:12px;list-style:none;margin:0;padding:16px;background:var(--bg)}.ds-hour{width:96px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 24px;border-radius:60px;background:var(--card);color:var(--ink)}.ds-hour--now{background:var(--dark);color:#fff}.ds-hour-time{font-size:.875rem;font-weight:500;color:var(--ink-soft)}.ds-hour--now .ds-hour-time{color:rgba(255,255,255,.75)}.ds-disc{width:56px;height:56px;padding:10px;box-sizing:border-box;border-radius:50%;background:var(--slate)}.ds-hour-temp{font-size:1.75rem;font-weight:500;letter-spacing:-0.02em}"
+    },
+    {
+      "name": "City Card",
+      "kind": "card",
+      "refersTo": "city-card",
+      "description": "4:5 photo card with frosted time pill, icon disc and a white label pill ending in the arrow button.",
+      "html": "<a class=\"ds-city\" href=\"#\"><span class=\"ds-city-time\">15:49</span><span class=\"ds-city-disc\"><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 18z\" fill=\"#fff\"/></svg></span><span class=\"ds-city-label\"><span class=\"ds-city-name\">Toronto</span><span class=\"ds-city-temp\">8°</span><span class=\"ds-go\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span></a>",
+      "css": ":host{--bg:#ececec;--card:#fff;--ink:#151515;--ink-soft:#6b6b6b;--slate:#8ea6b2;--slate-deep:#4f6b78;--accent:#1aa3e8;--dark:#1b1b1b;--rule:rgba(21,21,21,.12);--tint:rgba(21,21,21,.05);--pill:999px;--radius:26px;--radius-xl:36px;--ease-out:cubic-bezier(0.16,1,0.3,1);font-family:Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-city{position:relative;display:block;width:240px;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,#c9b38f,#4f6b78);color:var(--ink);text-decoration:none}.ds-city-time{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:var(--pill);background:rgba(21,21,21,.55);backdrop-filter:blur(8px);color:#fff;font-size:.875rem;font-weight:500}.ds-city-disc{position:absolute;top:10px;right:10px;width:52px;height:52px;padding:10px;box-sizing:border-box;border-radius:50%;background:var(--slate)}.ds-city-label{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;height:48px;padding:0 6px 0 16px;border-radius:var(--pill);background:var(--card)}.ds-city-name{flex:1;font-weight:600}.ds-city-temp{font-size:1.25rem;font-weight:500}.ds-go{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--dark);color:var(--accent);transition:all .25s var(--ease-out)}.ds-city:hover .ds-go,.ds-city:focus-visible .ds-go{background:var(--accent);color:#fff;transform:rotate(-30deg)}.ds-city:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Inline Title Pill",
+      "kind": "custom",
+      "refersTo": "icon-disc",
+      "description": "A headline sentence holding one em-sized pill (weather icon on slate).",
+      "html": "<h2 class=\"ds-title\">The next <span class=\"ds-tpill\"><svg viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 18z\" fill=\"#fff\"/></svg></span> 24 hours</h2>",
+      "css": ":host{--bg:#ececec;--card:#fff;--ink:#151515;--ink-soft:#6b6b6b;--slate:#8ea6b2;--slate-deep:#4f6b78;--accent:#1aa3e8;--dark:#1b1b1b;--rule:rgba(21,21,21,.12);--tint:rgba(21,21,21,.05);--pill:999px;--radius:26px;--radius-xl:36px;--ease-out:cubic-bezier(0.16,1,0.3,1);font-family:Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-title{margin:0;color:var(--ink);font-size:2.75rem;font-weight:500;letter-spacing:-0.03em;line-height:1.1}.ds-tpill{display:inline-block;vertical-align:middle;width:1.6em;height:.95em;margin:-0.15em .18em 0;padding:0 .3em;box-sizing:border-box;border-radius:var(--pill);background:var(--slate)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The City Card",
+    "overview": "The page opens on one giant rounded photograph of the chosen city that fills the first viewport. The city name sits huge and white in the middle, ringed by a thin dashed orbit, and every control floats on the photo as a pill: a dark wordmark, a white search field, a white location button, a white facts panel, a white time pill. Below the card the page turns into quiet product UI on a light grey ground: white rounded cards and capsules, one slate-blue feature card, near-black type.\n\nDensity is relaxed. Sections are separated by generous vertical space (72px), and a section is recognised by a large medium-weight sentence title, sometimes with a small pill set into the line. The page has almost no colour of its own. Colour comes from the city photographs and from one slate-blue tone behind every animated Lottie weather icon. Cyan is reserved for interaction.\n\nThe system is flat. Depth comes from photo versus paper and from white on grey, not from shadows.",
+    "keyCharacteristics": [
+      "One giant rounded photo card (36px corners) carries the current city, with pills floating over it.",
+      "Light grey ground, white pills and cards, near-black ink.",
+      "Every Lottie weather icon sits on a slate-blue disc.",
+      "Figtree at medium weight, tightly tracked at display sizes.",
+      "Cyan appears only on interaction: arrow buttons, focus, caret, selection.",
+      "Inline pills (an icon or a photo) set inside display sentences."
+    ],
+    "rules": [
+      {
+        "name": "The Cyan Is a Verb Rule",
+        "body": "Cyan marks only things you can act on, or the state of acting (arrow buttons, focus, caret, selection, progress). If a static surface turns cyan, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Slate Disc Rule",
+        "body": "Every Lottie weather icon sits on a circular slate disc (deep slate when the surrounding surface is already slate). The icons are fixed assets and never get restyled, so the disc is what ties them to the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Feature Rule",
+        "body": "In a row of white cards, one card at most (the current or most relevant item) changes surface: slate for day cards, Night Pill dark for hour capsules.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Title Rule",
+        "body": "A section is named by a plain sentence in Headline type. No uppercase labels, eyebrows or kickers above it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Inline Pill Rule",
+        "body": "A display sentence may hold one rounded pill set into the line at 0.95em tall: a weather icon on slate or a cropped city photo. Only one per sentence, and it is always decorative (`aria-hidden`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Cards and pills never have a resting shadow. Only a layer that floats over content (the search dropdown) gets one.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Frost-on-Photo Rule",
+        "body": "Translucent fills with a backdrop blur are used only on top of photographs: the hero temperature pill (white at 22%, 10px blur) and the city-card time pill (ink at 55%, 8px blur).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Nested Curve Rule",
+        "body": "A surface inside a rounded surface has a smaller radius and an even inset (16px for panels and pills on the hero card, 12px on city cards).",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do put the chosen city in one giant rounded photo card (36px) at the top, with the controls floating on it as pills.",
+      "Do separate surfaces with white on Pale Concrete; keep cards flat.",
+      "Do set every Lottie weather icon on a slate circle and leave the icon files untouched.",
+      "Do keep cyan to interaction: arrow buttons, focus outlines, caret, selection, progress.",
+      "Do title sections with a plain Headline sentence; one inline pill is allowed.",
+      "Do use full pills for controls, labels and chips, and nest smaller radii inside larger ones.",
+      "Do keep figures tabular and temperatures in medium or regular Figtree with tight tracking."
+    ],
+    "donts": [
+      "Don't add resting shadows to cards or pills; the dropdown is the only shadowed layer.",
+      "Don't fill cards or large areas with cyan.",
+      "Don't put uppercase eyebrows, kickers or numbered labels above section titles.",
+      "Don't use frosted translucent fills on plain grey or white; frost only over photographs.",
+      "Don't give more than one card in a row the feature surface."
+    ]
+  }
+}
