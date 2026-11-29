@@ -11,7 +11,6 @@
 	}
 
 	&__card {
-		// Contains the visually hidden labels, so they can't widen the page from inside the scroller.
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -103,7 +102,6 @@
 		}
 	}
 
-	// Night: a capsule in the card's own tone, a touch darker (or lighter on the dark card).
 	&__night {
 		display: flex;
 		align-items: center;
@@ -172,12 +170,10 @@
 		color: #fff;
 	}
 
-	// Phones: the cards become a swipeable row instead of a tall stack.
 	@media (max-width: 760px) {
 		&__list {
 			display: flex;
 			gap: var(--space-3);
-			// Bleed to the screen edges, keeping the first card on the page gutter.
 			margin: 0 calc(-1 * var(--gutter));
 			padding: 0 var(--gutter) var(--space-2);
 			scroll-padding-inline: var(--gutter);

@@ -14,7 +14,6 @@ const initialState: CitiesState = {
 	items: [],
 };
 
-/** Weather for the default cities; a city that fails to load is skipped, not the whole list. */
 export const loadCities = createAsyncThunk(
 	'cities/load',
 	async () => {
@@ -24,7 +23,6 @@ export const loadCities = createAsyncThunk(
 		return cities;
 	},
 	{
-		// Load once per visit, also under StrictMode's double effects.
 		condition: (_, {getState}) => (getState() as RootState).cities.status === 'idle',
 	},
 );

@@ -1,4 +1,3 @@
-// Pills floating over the top of the hero card.
 .header {
 	width: 100%;
 	display: flex;
@@ -48,7 +47,6 @@
 		}
 	}
 
-	// Phones: wordmark and a round location button on one row, the search below at full width.
 	@media (max-width: 760px) {
 		flex-wrap: wrap;
 
@@ -109,7 +107,6 @@
 			display: none;
 		}
 
-		// iOS zooms into inputs with text under 16px.
 		@media (max-width: 760px) {
 			font-size: var(--text-md);
 		}

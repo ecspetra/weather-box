@@ -14,11 +14,6 @@ type CityListProps = {
 
 const COLUMNS = 3;
 
-/**
- * Collage: cities are dealt into three columns. Cards inside a column have
- * different heights, but every column fills the same total height, so the
- * block has no vertical gaps and a straight bottom edge.
- */
 const CityList: FC<CityListProps> = ({onSelectCity}) => {
 	const {status, items} = useAppSelector(selectCities);
 	const now = useNow();
@@ -32,7 +27,6 @@ const CityList: FC<CityListProps> = ({onSelectCity}) => {
 
 	const columns: CitySummary[][] = Array.from({length: COLUMNS}, () => []);
 	items.forEach((city, idx) => columns[idx % COLUMNS].push(city));
-	// On phones the collage becomes a two-column grid; an odd last card spans the row.
 	const wideId = items.length % 2 === 1 ? items[items.length - 1].id : null;
 
 	return (

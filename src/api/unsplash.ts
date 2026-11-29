@@ -13,7 +13,6 @@ const SIZES: Record<PhotoSize, string> = {
 	hero: 'w=1600&h=1400',
 };
 
-// Unsplash's demo tier allows 50 requests an hour, so each city is looked up once per visit.
 const cache = new Map<string, Promise<string | null>>();
 
 const findPhoto = (city: string) => {
@@ -29,7 +28,6 @@ const findPhoto = (city: string) => {
 	const request = getJson<RawSearch>(url)
 		.then((data) => data.results[0]?.urls.raw ?? null)
 		.catch(() => {
-			// Allow a retry later instead of caching the failure.
 			cache.delete(city);
 			return null;
 		});
@@ -37,7 +35,6 @@ const findPhoto = (city: string) => {
 	return request;
 };
 
-/** A photo of the city, or the bundled fallback image. Never rejects. */
 export const getCityPhoto = async (city: string, size: PhotoSize): Promise<string> => {
 	const raw = await findPhoto(city);
 	return raw ? `${raw}&fm=jpg&q=75&fit=crop&${SIZES[size]}` : fallbackPhoto;

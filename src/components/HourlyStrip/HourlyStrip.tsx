@@ -16,7 +16,6 @@ const PLOT_HEIGHT = 160;
 const PLOT_TOP = 40;
 const PLOT_BOTTOM = 128;
 
-/** Catmull-Rom spline through the points, drawn as cubic Béziers. */
 const smoothPath = (points: Array<[number, number]>) =>
 	points.map((point, i) => {
 		if (i === 0) return `M ${point[0]} ${point[1]}`;
@@ -28,10 +27,6 @@ const smoothPath = (points: Array<[number, number]>) =>
 		return `C ${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${point[0]} ${point[1]}`;
 	}).join(' ');
 
-/**
- * The next 24 hours as a smooth temperature curve. Only now, the high and the low are
- * labelled at rest; every other hour shows its reading on hover.
- */
 const HourlyStrip: FC<HourlyStripProps> = ({points, timezone}) => {
 	const gradientId = useId();
 	if (points.length < 2) return null;

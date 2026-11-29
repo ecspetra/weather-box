@@ -15,7 +15,6 @@ type CityCardProps = {
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Postcard: the photo sits inset in a frame, the reading runs underneath. */
 const CityCard: FC<CityCardProps> = ({city, now, onSelect}) => {
 	const [photo, setPhoto] = useState<string | null>(null);
 	const [isPhotoLoaded, setIsPhotoLoaded] = useState(false);

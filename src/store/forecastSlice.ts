@@ -9,9 +9,7 @@ interface ForecastState {
 	error: string | null;
 	current: CurrentConditions | null;
 	list: ForecastSlot[];
-	/** Only the latest request may write to the state, so a slow earlier one can't overwrite it. */
 	requestId: string | null;
-	/** The place of the latest request, kept for a retry. */
 	lastRequest: Coordinates | null;
 }
 
@@ -24,12 +22,10 @@ const initialState: ForecastState = {
 	lastRequest: null,
 };
 
-/** Forecast, current conditions, air quality and a photo for one place. */
 export const loadForecast = createAsyncThunk('forecast/load', async (coords: Coordinates, {signal}) => {
 	const [forecast, current, airQuality] = await Promise.all([
 		getForecast(coords, signal),
 		getCurrentWeather(coords, signal),
-		// Air quality is a nice-to-have: without it the forecast still shows.
 		getAirQuality(coords, signal).catch(() => null),
 	]);
 	const photo = await getCityPhoto(forecast.city.name, 'hero');
@@ -74,7 +70,6 @@ const forecastSlice = createSlice({
 			})
 			.addCase(loadForecast.rejected, (state, action) => {
 				if (state.requestId !== action.meta.requestId || action.meta.aborted) return;
-				// The previous city, if any, stays on screen.
 				state.status = 'failed';
 				state.error = 'We couldn’t load the forecast for that place. Check your connection or try another city.';
 			});

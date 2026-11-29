@@ -1,7 +1,6 @@
 import {useEffect, useState} from 'react';
 import {nowInSeconds} from '../utils/time';
 
-/** Current Unix time in seconds, refreshed every minute. */
 export const useNow = () => {
 	const [now, setNow] = useState(nowInSeconds);
 

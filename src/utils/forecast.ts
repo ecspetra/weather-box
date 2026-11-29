@@ -3,7 +3,6 @@ import {localDateKey, localHour} from './time';
 
 const DAY_HOUR = 14;
 const NIGHT_HOUR = 3;
-/** With 3-hour steps every full day has a slot within 1.5 h of the target. */
 const MAX_DISTANCE = 1.5;
 
 const closestTo = (slots: ForecastSlot[], hour: number, timezone: number): ForecastSlot | null => {
@@ -19,11 +18,6 @@ const closestTo = (slots: ForecastSlot[], hour: number, timezone: number): Forec
 	return best;
 };
 
-/**
- * Splits the 3-hour forecast into the coming days, in the city's local time:
- * the slot nearest 14:00 stands for the day, the slot nearest 03:00 the next morning for the night.
- * Today and days without an afternoon reading are left out.
- */
 export const getDailyForecast = (list: ForecastSlot[], timezone: number, now: number): DailyForecast[] => {
 	const today = localDateKey(now, timezone);
 	const byDate = new Map<string, ForecastSlot[]>();
@@ -53,7 +47,6 @@ export interface HourlyPoint {
 	isNow: boolean;
 }
 
-/** Current conditions first, then the next forecast steps: `count` points in all. */
 export const getHourlyForecast = (current: CurrentConditions, list: ForecastSlot[], now: number, count = 8): HourlyPoint[] => [
 	{dt: now, temp: current.temp, description: current.description, icon: current.icon, isNow: true},
 	...list

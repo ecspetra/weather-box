@@ -57,7 +57,6 @@
 		margin-top: var(--space-4);
 	}
 
-	// A dashed guide under every hour, always visible; it darkens on hover.
 	&__cross {
 		position: absolute;
 		left: 50%;
@@ -67,7 +66,6 @@
 		transition: border-color 0.2s var(--ease-out);
 	}
 
-	// Only now, the high and the low are labelled at rest.
 	&__label {
 		position: absolute;
 		left: 50%;
@@ -150,7 +148,6 @@
 		}
 	}
 
-	// Touch screens have no hover, so every hour shows its reading.
 	@media (hover: none) {
 		&__label {
 			opacity: 1;

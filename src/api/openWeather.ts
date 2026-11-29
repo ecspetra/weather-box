@@ -2,7 +2,6 @@ import {OPENWEATHER_API_KEY, OPENWEATHER_URL} from '../config';
 import {CitySummary, Coordinates, ForecastSlot, Place, WeatherCondition} from '../types';
 import {getJson} from './http';
 
-// Only the fields the app reads from each OpenWeather response.
 interface RawMain {
 	temp: number;
 	humidity: number;
@@ -55,7 +54,6 @@ export const getForecast = async (coords: Coordinates, signal?: AbortSignal) => 
 	return {city: data.city, list};
 };
 
-/** The air quality index (1–5), or null when the service has no reading. */
 export const getAirQuality = async (coords: Coordinates, signal?: AbortSignal): Promise<number | null> => {
 	const data = await getJson<RawAirPollution>(buildUrl('/data/2.5/air_pollution', {...coords}), {signal});
 	return data.list[0]?.main.aqi ?? null;
@@ -73,7 +71,6 @@ export const getCitySummary = async (id: number, signal?: AbortSignal): Promise<
 	};
 };
 
-/** City search; results with the same name, state and country are merged. */
 export const searchPlaces = async (query: string, signal?: AbortSignal): Promise<Place[]> => {
 	const data = await getJson<Place[]>(buildUrl('/geo/1.0/direct', {q: query, limit: 5}), {signal});
 	const seen = new Set<string>();
