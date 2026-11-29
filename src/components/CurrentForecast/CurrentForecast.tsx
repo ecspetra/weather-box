@@ -17,7 +17,6 @@ const CurrentForecast = () => {
 	const dispatch = useAppDispatch();
 	const {current, list, status, error, lastRequest} = useAppSelector(selectForecast);
 	const now = useNow();
-	// The photo that finished loading; compared with the current one, so a new city fades its photo in again.
 	const [loadedPhoto, setLoadedPhoto] = useState<string | null>(null);
 
 	const timezone = current?.timezone ?? 0;

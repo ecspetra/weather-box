@@ -22,7 +22,6 @@ const DropIcon = () => (
 	</svg>
 );
 
-/** Each day as a card split in two: the day reading on top, the night in a capsule below. */
 const DailyList: FC<DailyListProps> = ({items}) => (
 	<section className="daily" aria-labelledby="daily-title">
 		<h2 className="section-title" id="daily-title">The days ahead</h2>

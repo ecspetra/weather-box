@@ -1,6 +1,5 @@
 .cities {
 	margin-top: var(--section-gap);
-	// The dashed curve behind the collage must not make the page wider.
 	overflow-x: clip;
 
 	&__loading {
@@ -16,7 +15,6 @@
 		gap: var(--space-3);
 		height: clamp(900px, 80vw, 1400px);
 
-		// A dashed line threads through the collage, behind the cards.
 		&::before {
 			content: '';
 			position: absolute;
@@ -37,7 +35,6 @@
 		min-height: 0;
 	}
 
-	// Each column splits its height differently, so the cards never line up in rows.
 	&__item {
 		flex: 1 1 0;
 		min-height: 0;
@@ -60,7 +57,6 @@
 	&__column:nth-child(3) &__item:nth-child(2) { flex-grow: 0.9; }
 	&__column:nth-child(3) &__item:nth-child(3) { flex-grow: 1.55; }
 
-	// Phones: columns dissolve into a plain two-column grid.
 	@media (max-width: 760px) {
 		&__collage {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -80,7 +76,6 @@
 			height: auto;
 		}
 
-		// An odd last card spans the row.
 		&__item.is-wide {
 			grid-column: 1 / -1;
 

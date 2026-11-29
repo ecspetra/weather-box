@@ -7,7 +7,6 @@ export type SearchStatus = 'idle' | 'loading' | 'done' | 'error';
 const MIN_QUERY_LENGTH = 2;
 const DEBOUNCE_MS = 300;
 
-/** Debounced city search: one request after the visitor pauses typing; stale requests are cancelled. */
 export const useCitySearch = (query: string) => {
 	const [results, setResults] = useState<Place[]>([]);
 	const [status, setStatus] = useState<SearchStatus>('idle');

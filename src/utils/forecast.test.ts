@@ -3,7 +3,6 @@ import {getDailyForecast, getHourlyForecast} from './forecast';
 import {formatLocalTime, formatShortDate, formatWeekday, localDateKey} from './time';
 
 const HOUR = 3600;
-// 2026-11-28 00:00 UTC
 const START = Date.UTC(2026, 10, 28) / 1000;
 
 const slot = (dt: number, temp = 10): ForecastSlot => ({
@@ -15,7 +14,6 @@ const slot = (dt: number, temp = 10): ForecastSlot => ({
 	weather: {id: 800, description: 'clear sky', icon: '01d'},
 });
 
-/** Five days of 3-hour steps starting at midnight UTC, like OpenWeather's forecast. */
 const fiveDays = () => Array.from({length: 40}, (_, i) => slot(START + i * 3 * HOUR, i));
 
 describe('time helpers', () => {

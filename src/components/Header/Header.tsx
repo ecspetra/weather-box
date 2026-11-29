@@ -123,7 +123,6 @@ const Header: FC<HeaderProps> = ({onLocate, onSelectPlace}) => {
 										aria-selected={idx === activeIndex}
 										className="search__option"
 										onPointerEnter={() => setActiveIndex(idx)}
-										// Keep focus in the input so the panel doesn't close before the click lands.
 										onMouseDown={(event) => event.preventDefault()}
 										onClick={() => selectPlace(place)}
 									>

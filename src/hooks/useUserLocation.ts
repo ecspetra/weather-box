@@ -2,16 +2,10 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {DEFAULT_LOCATION} from '../config';
 import {Coordinates} from '../types';
 
-/** If the visitor neither allows nor blocks location, the default city shows after this long. */
 const PROMPT_FALLBACK_MS = 8000;
 
 const GEOLOCATION_OPTIONS: PositionOptions = {timeout: 10000, maximumAge: 10 * 60 * 1000};
 
-/**
- * Asks for the visitor's position on mount and on `locate()`, and passes it to `onLocation`.
- * When the position is unavailable it falls back to the default city (only if nothing is shown yet)
- * and sets a message explaining why.
- */
 export const useUserLocation = (onLocation: (coords: Coordinates) => void) => {
 	const [message, setMessage] = useState('');
 	const hasLocation = useRef(false);
@@ -28,7 +22,6 @@ export const useUserLocation = (onLocation: (coords: Coordinates) => void) => {
 
 	const fallBack = useCallback((reason: string) => {
 		if (hasLocation.current) {
-			// A city is already on screen: keep it and only explain.
 			setMessage(`${reason} Search for a city above.`);
 			return;
 		}
