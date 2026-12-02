@@ -11,7 +11,7 @@ import icon10 from './icon-10.json';
 import icon11 from './icon-11.json';
 import icon12 from './icon-12.json';
 
-export const WEATHER_ICONS: Record<string, object> = {
+export const WEATHER_ICONS: Partial<Record<string, object>> = {
 	'01d': icon1,
 	'02d': icon2,
 	'03d': icon3,

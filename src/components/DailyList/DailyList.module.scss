@@ -1,0 +1,28 @@
+@use '../../styles/mixins' as *;
+
+.list {
+	@include reset-list;
+	@include scrollbar-none;
+	display: flex;
+	gap: var(--space-3);
+	margin: 0 calc(-1 * var(--gutter));
+	padding: 0 var(--gutter) var(--space-2);
+	scroll-padding-inline: var(--gutter);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+
+	@include from(md) {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+		scroll-snap-type: none;
+	}
+}
+
+.item {
+	flex: 0 0 min(250px, 78vw);
+	scroll-snap-align: start;
+}

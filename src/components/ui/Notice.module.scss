@@ -1,0 +1,16 @@
+.notice {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	width: 100%;
+	max-width: 560px;
+	padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+	border-radius: 18px;
+	background: var(--card);
+	box-shadow: 0 8px 24px -12px rgb(21 21 21 / 0.25);
+	font-size: var(--text-sm);
+}
+
+.message {
+	flex: 1;
+}

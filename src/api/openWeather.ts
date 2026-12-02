@@ -29,27 +29,34 @@ interface RawAirPollution {
 	list: Array<{main: {aqi: number}}>;
 }
 
-const buildUrl = (path: string, params: Record<string, string | number>) => {
+const buildUrl = (path: string, params: Readonly<Record<string, string | number>>) => {
 	const url = new URL(path, OPENWEATHER_URL);
 	Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, String(value)));
 	url.searchParams.set('appid', OPENWEATHER_API_KEY);
 	return url;
 };
 
-const toCondition = ({id, description, icon}: WeatherCondition): WeatherCondition => ({id, description, icon});
+const UNKNOWN_CONDITION: WeatherCondition = {id: 0, description: 'no data', icon: ''};
+
+export const toCondition = (conditions: WeatherCondition[] | undefined): WeatherCondition => {
+	const [first] = conditions ?? [];
+	return first ? {id: first.id, description: first.description, icon: first.icon} : UNKNOWN_CONDITION;
+};
+
+const METRIC = {units: 'metric'} as const;
 
 export const getCurrentWeather = (coords: Coordinates, signal?: AbortSignal) =>
-	getJson<RawCurrent>(buildUrl('/data/2.5/weather', {...coords, units: 'metric'}), {signal});
+	getJson<RawCurrent>(buildUrl('/data/2.5/weather', {...coords, ...METRIC}), {signal});
 
 export const getForecast = async (coords: Coordinates, signal?: AbortSignal) => {
-	const data = await getJson<RawForecast>(buildUrl('/data/2.5/forecast', {...coords, units: 'metric'}), {signal});
+	const data = await getJson<RawForecast>(buildUrl('/data/2.5/forecast', {...coords, ...METRIC}), {signal});
 	const list: ForecastSlot[] = data.list.map((item) => ({
 		dt: item.dt,
 		temp: item.main.temp,
 		humidity: item.main.humidity,
 		pressure: item.main.pressure,
 		windSpeed: item.wind.speed,
-		weather: toCondition(item.weather[0]),
+		weather: toCondition(item.weather),
 	}));
 	return {city: data.city, list};
 };
@@ -60,14 +67,14 @@ export const getAirQuality = async (coords: Coordinates, signal?: AbortSignal): 
 };
 
 export const getCitySummary = async (id: number, signal?: AbortSignal): Promise<CitySummary> => {
-	const data = await getJson<RawCurrent>(buildUrl('/data/2.5/weather', {id, units: 'metric'}), {signal});
+	const data = await getJson<RawCurrent>(buildUrl('/data/2.5/weather', {id, ...METRIC}), {signal});
 	return {
 		id: data.id,
 		name: data.name,
 		timezone: data.timezone,
 		coord: data.coord,
 		temp: data.main.temp,
-		weather: toCondition(data.weather[0]),
+		weather: toCondition(data.weather),
 	};
 };
 

@@ -1,0 +1,42 @@
+@use '../../styles/mixins' as *;
+
+.spinner {
+	display: block;
+	flex: none;
+	border-radius: 50%;
+	border: 2px solid var(--rule);
+	animation: spin 0.9s linear infinite;
+
+	@include reduced-motion {
+		animation-duration: 3s;
+	}
+}
+
+.sm {
+	width: 16px;
+	height: 16px;
+}
+
+.md {
+	width: 20px;
+	height: 20px;
+}
+
+.ink {
+	border-top-color: var(--ink);
+}
+
+.accent {
+	border-top-color: var(--accent);
+}
+
+.light {
+	border-color: rgb(255 255 255 / 0.3);
+	border-top-color: #fff;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

@@ -23,7 +23,10 @@ export const loadCities = createAsyncThunk(
 		return cities;
 	},
 	{
-		condition: (_, {getState}) => (getState() as RootState).cities.status === 'idle',
+		condition: (_, {getState}) => {
+			const {status} = (getState() as RootState).cities;
+			return status === 'idle' || status === 'failed';
+		},
 	},
 );
 

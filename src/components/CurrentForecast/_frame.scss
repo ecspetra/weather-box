@@ -1,0 +1,12 @@
+@use '../../styles/mixins' as *;
+
+@mixin hero-frame {
+	position: relative;
+	min-height: min(560px, 78svh);
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+
+	@include from(md) {
+		min-height: clamp(560px, 88vh, 820px);
+	}
+}

@@ -1,0 +1,50 @@
+@use '../../styles/mixins' as *;
+
+.card {
+	border-radius: var(--radius);
+	background: var(--surface);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--rule) transparent;
+	-webkit-overflow-scrolling: touch;
+
+	@include from(md) {
+		border-radius: var(--radius-xl);
+	}
+}
+
+.chart {
+	position: relative;
+	min-width: calc(var(--columns) * 76px);
+	padding: 24px var(--space-3) 20px;
+
+	@include from(md) {
+		min-width: calc(var(--columns) * 90px);
+	}
+}
+
+.svg {
+	position: absolute;
+	left: var(--space-3);
+	width: calc(100% - 2 * var(--space-3));
+	overflow: visible;
+}
+
+.gradient {
+	color: var(--steel);
+}
+
+.line {
+	fill: none;
+	stroke: var(--steel-deep);
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+
+.columns {
+	@include reset-list;
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}

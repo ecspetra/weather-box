@@ -1,0 +1,125 @@
+@use '../../styles/mixins' as *;
+@use 'frame' as *;
+
+.hero {
+	@include hero-frame;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--space-5);
+	padding: var(--space-6) var(--space-4) var(--space-4);
+	background: var(--steel);
+	color: #fff;
+
+	@include from(md) {
+		padding: 132px 28px 28px;
+	}
+}
+
+.error {
+	position: absolute;
+	z-index: 1;
+	left: 50%;
+	top: var(--space-4);
+	width: max-content;
+	max-width: calc(100% - 2 * var(--space-4));
+	transform: translateX(-50%);
+	padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+	border-radius: 18px;
+	background: var(--card);
+	color: var(--ink);
+	font-size: var(--text-sm);
+
+	@include from(md) {
+		top: auto;
+		bottom: 150px;
+	}
+}
+
+.head {
+	position: relative;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-end;
+	gap: var(--space-3);
+	padding-bottom: var(--space-2);
+
+	@include from(md) {
+		flex-direction: row;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-5);
+		padding-bottom: 28px;
+	}
+}
+
+.city {
+	min-width: 0;
+	font-size: clamp(2.75rem, 13vw, 4rem);
+	font-weight: 600;
+	letter-spacing: -0.04em;
+	line-height: 0.95;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+
+	@include from(md) {
+		@include fluid-vw(font-size, 4rem, 9, 8rem);
+	}
+}
+
+.country {
+	margin-left: 0.2em;
+	font-size: 0.22em;
+	font-weight: 500;
+	letter-spacing: 0;
+	vertical-align: 2.6em;
+	line-height: 0;
+}
+
+.now {
+	flex: none;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+
+	@include from(md) {
+		align-items: flex-end;
+	}
+}
+
+.temp {
+	font-size: clamp(4.5rem, 24vw, 6.5rem);
+	font-weight: 300;
+	letter-spacing: -0.06em;
+	line-height: 0.9;
+
+	@include from(md) {
+		@include fluid-vw(font-size, 5rem, 12, 11rem);
+	}
+}
+
+.condition {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 14px 2px 6px;
+	border-radius: var(--pill);
+	background: rgb(255 255 255 / 0.2);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	font-size: var(--text-sm);
+	font-weight: 500;
+
+	@include from(md) {
+		padding: 4px 16px;
+		font-size: var(--text-md);
+	}
+}
+
+.description {
+	display: inline-block;
+	@include capitalize-first;
+}
