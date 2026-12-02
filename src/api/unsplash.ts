@@ -1,5 +1,5 @@
-import {UNSPLASH_ACCESS_KEY, UNSPLASH_URL} from '../config';
 import fallbackPhoto from '../assets/images/city-fallback.jpg';
+import {UNSPLASH_ACCESS_KEY, UNSPLASH_URL} from '../config';
 import {getJson} from './http';
 
 interface RawSearch {
@@ -15,7 +15,7 @@ const SIZES: Record<PhotoSize, string> = {
 
 const cache = new Map<string, Promise<string | null>>();
 
-const findPhoto = (city: string) => {
+const findPhoto = (city: string): Promise<string | null> => {
 	const cached = cache.get(city);
 	if (cached) return cached;
 
@@ -36,6 +36,8 @@ const findPhoto = (city: string) => {
 };
 
 export const getCityPhoto = async (city: string, size: PhotoSize): Promise<string> => {
-	const raw = await findPhoto(city);
+	const query = city.trim();
+	if (!query || !UNSPLASH_ACCESS_KEY) return fallbackPhoto;
+	const raw = await findPhoto(query);
 	return raw ? `${raw}&fm=jpg&q=75&fit=crop&${SIZES[size]}` : fallbackPhoto;
 };

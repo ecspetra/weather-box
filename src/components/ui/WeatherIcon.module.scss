@@ -1,0 +1,40 @@
+.icon {
+	--size: 52px;
+	flex: none;
+	display: block;
+	width: var(--size);
+	height: var(--size);
+}
+
+.sm {
+	--size: 36px;
+}
+
+.md {
+	--size: 52px;
+}
+
+.lg {
+	--size: 72px;
+}
+
+.framed {
+	padding: calc(var(--size) * 0.09);
+	border-radius: 12px;
+	background: var(--dark);
+}
+
+.player {
+	width: 100%;
+	height: 100%;
+
+	[fill='rgb(232,232,232)'],
+	[fill='rgb(216,216,216)'] {
+		fill: #fff;
+	}
+
+	[stroke='rgb(232,232,232)'],
+	[stroke='rgb(216,216,216)'] {
+		stroke: #fff;
+	}
+}

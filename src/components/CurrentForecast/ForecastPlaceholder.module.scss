@@ -1,0 +1,15 @@
+@use 'frame' as *;
+
+.placeholder {
+	@include hero-frame;
+	display: grid;
+	place-items: center;
+	padding: var(--space-5);
+	background: var(--placeholder);
+	color: var(--ink);
+}
+
+.error {
+	max-width: 36ch;
+	font-size: var(--text-lg);
+}

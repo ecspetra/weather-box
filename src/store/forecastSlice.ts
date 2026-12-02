@@ -1,5 +1,5 @@
 import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
-import {getAirQuality, getCurrentWeather, getForecast} from '../api/openWeather';
+import {getAirQuality, getCurrentWeather, getForecast, toCondition} from '../api/openWeather';
 import {getCityPhoto} from '../api/unsplash';
 import {Coordinates, CurrentConditions, ForecastSlot, RequestStatus} from '../types';
 import type {RootState} from './index';
@@ -22,6 +22,8 @@ const initialState: ForecastState = {
 	lastRequest: null,
 };
 
+const LOAD_ERROR = 'We couldn’t load the forecast for that place. Check your connection or try another city.';
+
 export const loadForecast = createAsyncThunk('forecast/load', async (coords: Coordinates, {signal}) => {
 	const [forecast, current, airQuality] = await Promise.all([
 		getForecast(coords, signal),
@@ -29,6 +31,7 @@ export const loadForecast = createAsyncThunk('forecast/load', async (coords: Coo
 		getAirQuality(coords, signal).catch(() => null),
 	]);
 	const photo = await getCityPhoto(forecast.city.name, 'hero');
+	const {description, icon} = toCondition(current.weather);
 
 	const conditions: CurrentConditions = {
 		id: forecast.city.id,
@@ -36,8 +39,8 @@ export const loadForecast = createAsyncThunk('forecast/load', async (coords: Coo
 		country: forecast.city.country,
 		coord: forecast.city.coord,
 		timezone: forecast.city.timezone,
-		description: current.weather[0].description,
-		icon: current.weather[0].icon,
+		description,
+		icon,
 		temp: current.main.temp,
 		humidity: current.main.humidity,
 		pressure: current.main.pressure,
@@ -71,11 +74,12 @@ const forecastSlice = createSlice({
 			.addCase(loadForecast.rejected, (state, action) => {
 				if (state.requestId !== action.meta.requestId || action.meta.aborted) return;
 				state.status = 'failed';
-				state.error = 'We couldn’t load the forecast for that place. Check your connection or try another city.';
+				state.error = LOAD_ERROR;
 			});
 	},
 });
 
 export const selectForecast = (state: RootState) => state.forecast;
+export const selectIsForecastLoading = (state: RootState) => state.forecast.status === 'loading';
 
 export default forecastSlice.reducer;

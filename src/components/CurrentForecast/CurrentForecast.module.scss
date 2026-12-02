@@ -1,0 +1,8 @@
+.current {
+	transition: opacity 0.3s var(--ease-out);
+}
+
+.updating {
+	opacity: 0.6;
+	pointer-events: none;
+}

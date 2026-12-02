@@ -22,6 +22,6 @@ npm start
 Scripts: `npm test` (unit tests), `npm run typecheck`, `npm run build`, `npm run deploy` (GitHub Pages).
 
 ## Created with:
-React, TypeScript, HTML, SCSS, OpenWeather API, Unsplash Image API
+React, TypeScript, HTML, Tailwind CSS, OpenWeather API, Unsplash Image API
 
 Designed and developed by Yuliia Tkachenko, 2024

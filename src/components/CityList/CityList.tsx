@@ -1,50 +1,90 @@
-import React, {FC} from 'react';
-import classNames from 'classnames';
+import {useEffect, useMemo} from 'react';
+import clsx from 'clsx';
 import {useNow} from '../../hooks/useNow';
-import {useAppSelector} from '../../store';
-import {selectCities} from '../../store/citiesSlice';
-import {CitySummary, Coordinates} from '../../types';
-import CityCard from '../CityCard/CityCard';
-import Loader from '../Loader/Loader';
-import './CityList.scss';
+import {useAppDispatch, useAppSelector} from '../../store';
+import {loadCities, selectCities} from '../../store/citiesSlice';
+import {Coordinates} from '../../types';
+import {distributeIntoColumns} from '../../utils/collage';
+import {ErrorMessage, Loader, Section} from '../ui';
+import {CityCard} from './CityCard';
+import styles from './CityList.module.scss';
 
 type CityListProps = {
 	onSelectCity: (coords: Coordinates) => void;
 };
 
-const COLUMNS = 3;
+const COLUMN_COUNT = 3;
 
-const CityList: FC<CityListProps> = ({onSelectCity}) => {
+const ROW_WEIGHTS = [
+	[1.5, 1, 1.2],
+	[1, 1.6, 1.1],
+	[1.25, 0.9, 1.55],
+];
+
+const rowWeight = (column: number, row: number) => {
+	const weights = ROW_WEIGHTS[column % ROW_WEIGHTS.length];
+	return weights[row % weights.length];
+};
+
+export const CityList = ({onSelectCity}: CityListProps) => {
+	const dispatch = useAppDispatch();
 	const {status, items} = useAppSelector(selectCities);
 	const now = useNow();
 
+	useEffect(() => {
+		dispatch(loadCities());
+	}, [dispatch]);
+
+	const columns = useMemo(
+		() => distributeIntoColumns(items.map((city, order) => ({city, order})), COLUMN_COUNT),
+		[items],
+	);
+
 	if (status === 'failed') {
-		return <p className="fetch-error" role="alert">Other cities are unavailable right now.</p>;
-	}
-	if (status !== 'succeeded') {
-		return <div className="cities__loading"><Loader label="Loading other cities" /></div>;
+		return (
+			<ErrorMessage
+				message="Other cities are unavailable right now."
+				onRetry={() => dispatch(loadCities())}
+				className={styles.status}
+			/>
+		);
 	}
 
-	const columns: CitySummary[][] = Array.from({length: COLUMNS}, () => []);
-	items.forEach((city, idx) => columns[idx % COLUMNS].push(city));
-	const wideId = items.length % 2 === 1 ? items[items.length - 1].id : null;
+	if (status !== 'succeeded') {
+		return (
+			<div className={styles.status}>
+				<Loader label="Loading other cities" />
+			</div>
+		);
+	}
+
+	const hasWideCard = items.length % 2 === 1;
 
 	return (
-		<section className="cities" aria-labelledby="cities-title">
-			<h2 className="section-title" id="cities-title">Elsewhere right now</h2>
-			<div className="cities__collage">
-				{columns.map((column, colIdx) => (
-					<ul key={colIdx} className="cities__column">
-						{column.map((city) => (
-							<li key={city.id} className={classNames('cities__item', {'is-wide': city.id === wideId})}>
-								<CityCard city={city} now={now} onSelect={onSelectCity} />
-							</li>
-						))}
+		<Section title="Elsewhere right now" className={styles.cities}>
+			<div className={styles.collage}>
+				{columns.map((column, columnIdx) => (
+					<ul key={columnIdx} className={styles.column}>
+						{column.map(({city, order}, rowIdx) => {
+							const isWide = hasWideCard && order === items.length - 1;
+							return (
+								<li
+									key={city.id}
+									style={{order, flexGrow: rowWeight(columnIdx, rowIdx)}}
+									className={clsx(styles.item, isWide && styles.wide)}
+								>
+									<CityCard
+										city={city}
+										now={now}
+										onSelect={onSelectCity}
+										className={clsx(styles.card, isWide && styles.wideCard)}
+									/>
+								</li>
+							);
+						})}
 					</ul>
 				))}
 			</div>
-		</section>
+		</Section>
 	);
 };
-
-export default CityList;
