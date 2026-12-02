@@ -13,7 +13,7 @@ Primary audience: recruiters, clients and peers viewing the author's portfolio. 
 WeatherBox shows the weather forecast for the visitor's location (falling back to a default city) and lets them switch to any city via search. Success: a visitor understands the current weather in one glance and leaves with a clear impression of design quality.
 
 ## Capabilities and Constraints
-- React 18 + TypeScript + Tailwind CSS (CRA), Redux Toolkit; data from OpenWeather (current, 5-day/3-hour forecast, air quality) and Unsplash (city photos).
+- React 18 + TypeScript + SCSS modules (CRA), Redux Toolkit; data from OpenWeather (current, 5-day/3-hour forecast, air quality) and Unsplash (city photos).
 - Current city: temperature, description, sunrise/sunset, humidity, pressure, wind speed, air quality, next 3-hour steps, 5 days split into day/night.
 - City search in a modal; list of default cities with photo, temperature and description at the bottom.
 - Units are metric (°C, hPa, km/h).
@@ -26,7 +26,7 @@ WeatherBox shows the weather forecast for the visitor's location (falling back t
 - Credit: designed and developed by Yuliia Tkachenko.
 
 ## Evidence on Hand
-Screenshots of the previous design: `public/assets/images/screenshot-1..4.png`. No testimonials or usage data.
+No testimonials or usage data.
 
 ## Product Principles
 1. Weather reads first: current temperature and conditions are legible in under a second.
