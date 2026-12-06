@@ -1,5 +1,5 @@
-export const OPENWEATHER_API_KEY = process.env.REACT_APP_OPENWEATHER_API_KEY ?? '';
-export const UNSPLASH_ACCESS_KEY = process.env.REACT_APP_UNSPLASH_ACCESS_KEY ?? '';
+export const OPENWEATHER_API_KEY = import.meta.env.REACT_APP_OPENWEATHER_API_KEY ?? '';
+export const UNSPLASH_ACCESS_KEY = import.meta.env.REACT_APP_UNSPLASH_ACCESS_KEY ?? '';
 
 export const OPENWEATHER_URL = 'https://api.openweathermap.org';
 export const UNSPLASH_URL = 'https://api.unsplash.com';
