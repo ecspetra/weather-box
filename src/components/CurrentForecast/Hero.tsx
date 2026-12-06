@@ -34,10 +34,10 @@ export const Hero = ({current, error, onRetry}: HeroProps) => {
 						{formatTemp(current.temp)}
 						<span className="visually-hidden">C</span>
 					</p>
-					<p className={styles.condition}>
+					<div className={styles.condition}>
 						<WeatherIcon code={current.icon} />
 						<span className={styles.description}>{current.description}</span>
-					</p>
+					</div>
 				</div>
 			</div>
 
