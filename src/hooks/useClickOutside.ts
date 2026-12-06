@@ -1,6 +1,6 @@
 import {RefObject, useEffect, useRef} from 'react';
 
-export const useClickOutside = <T extends HTMLElement>(ref: RefObject<T>, onOutside: () => void) => {
+export const useClickOutside = <T extends HTMLElement>(ref: RefObject<T | null>, onOutside: () => void) => {
 	const handlerRef = useRef(onOutside);
 
 	useEffect(() => {

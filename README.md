@@ -34,11 +34,11 @@ weather, a 24-hour temperature chart and a 5-day forecast, with a photo of each 
 
 | Area      | Tools                                                                 |
 |-----------|-----------------------------------------------------------------------|
-| UI        | React 18, TypeScript, SCSS Modules, `clsx`                            |
+| UI        | React 19, TypeScript, SCSS Modules, `clsx`                            |
 | State     | Redux Toolkit, React Redux                                            |
 | Animation | `@lottiefiles/react-lottie-player`                                    |
 | Data      | [OpenWeather API](https://openweathermap.org/api), [Unsplash API](https://unsplash.com/developers) |
-| Tooling   | Create React App (`react-scripts`), Jest and Testing Library          |
+| Tooling   | Vite, Vitest                                                          |
 
 ## Project structure
 
@@ -58,7 +58,7 @@ src/
 
 ### Prerequisites
 
-- Node.js 18 or newer, with npm
+- Node.js 26 or newer, with npm (`.nvmrc` pins it, so `nvm use` picks it up)
 - A free [OpenWeather](https://home.openweathermap.org/users/sign_up) API key (required)
 - An [Unsplash](https://unsplash.com/oauth/applications) access key (optional; without it the app shows the fallback image)
 
@@ -85,7 +85,7 @@ REACT_APP_OPENWEATHER_API_KEY=your_openweather_key
 REACT_APP_UNSPLASH_ACCESS_KEY=your_unsplash_access_key
 ```
 
-`.env.local` is in `.gitignore`, so it is never committed. Create React App embeds these
+`.env.local` is in `.gitignore`, so it is never committed. Vite embeds these
 values in the JavaScript bundle at **build time**, so restart the dev server or rebuild
 after you change them. Anyone who opens the site can read the keys, so use keys meant for
 client-side use and restrict them in each provider's dashboard where possible.
@@ -96,25 +96,27 @@ client-side use and restrict them in each provider's dashboard where possible.
 npm start
 ```
 
-The app opens at http://localhost:3000.
+The app opens at http://localhost:3000/weather-box/.
 
 ## Scripts
 
 | Command             | Description                                         |
 |---------------------|-----------------------------------------------------|
 | `npm start`         | Starts the development server with hot reload       |
-| `npm test`          | Runs the Jest tests in watch mode                   |
+| `npm test`          | Runs the Vitest tests once                          |
+| `npm run test:watch` | Runs the tests in watch mode                       |
 | `npm run typecheck` | Type-checks the project with `tsc --noEmit`         |
-| `npm run build`     | Creates an optimized production build in `build/`   |
+| `npm run build`     | Type-checks, then creates a production build in `build/` |
+| `npm run preview`   | Serves the production build locally                 |
 | `npm run deploy`    | Builds the app and publishes `build/` to GitHub Pages |
 
 ## Deployment
 
 The production build is a static site, so any static host or web server can serve it.
 
-> **Base path:** `package.json` sets `"homepage": "https://ecspetra.github.io/weather-box/"`,
+> **Base path:** `vite.config.ts` defaults the base to `/weather-box/` (the GitHub Pages path),
 > so the build expects to be served from `/weather-box/`. To serve it from the root of a
-> domain, either change `homepage` or build with `PUBLIC_URL=/ npm run build`.
+> domain, build with `PUBLIC_URL=/ npm run build`.
 
 ### Option A: GitHub Pages
 
@@ -162,7 +164,7 @@ on the machine that runs the command.
            try_files $uri /index.html;
        }
 
-       location /static/ {
+       location /assets/ {
            expires 1y;
            add_header Cache-Control "public, immutable";
        }
